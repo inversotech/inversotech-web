@@ -42,7 +42,7 @@ p { color: var(--muted); text-wrap: pretty; }
 
 .top { position: sticky; top: 0; z-index: 20; background: #ffffffeb; border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
 .bar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-.brand img { display: block; width: 156px; height: auto; }
+.brand img { display: block; width: 178px; height: auto; }
 .bar > nav { display: flex; gap: 24px; font-size: 0.95rem; font-weight: 500; }
 .bar > nav a { color: var(--muted); transition: color 0.2s; }
 .bar > nav a:hover { color: var(--ink); }
@@ -282,6 +282,7 @@ h2.title { margin-bottom: 20px; }
 .not-found .actions { justify-content: center; }
 
 @media (max-width: 359px) { .end > .btn { display: none; } }
+@media (max-width: 419px) { .brand img { width: 156px; } }
 @media (max-width: 860px) {
   .wa { width: 50px; height: 50px; right: 14px; bottom: 14px; transition: scale 0.2s var(--ease), translate 0.3s var(--ease), visibility 0.3s; }
   .wa.away { translate: 0 90px; visibility: hidden; }
