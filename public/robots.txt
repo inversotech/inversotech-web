@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://inversotech.pe/sitemap-index.xml

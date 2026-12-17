@@ -1,0 +1,89 @@
+---
+import '@fontsource-variable/dm-sans';
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props { title?: string; description?: string; noindex?: boolean }
+const { title = site.title, description = site.description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.name,
+  url: Astro.site?.href,
+  image: ogImage.href,
+  description: site.description,
+  telephone: '+51993365158',
+  legalName: site.legalName,
+  taxID: site.ruc,
+  email: site.email,
+  address: { '@type': 'PostalAddress', addressLocality: 'Lurigancho', addressRegion: 'Lima', addressCountry: 'PE' },
+  areaServed: 'PE',
+  sameAs: ['https://www.instagram.com/inversotech.pe/'],
+};
+---
+
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+    <script>
+      // Menú móvil: se cierra al elegir un enlace, al tocar fuera o con Escape.
+      const menu = document.querySelector<HTMLDetailsElement>('.menu');
+      if (menu) {
+        document.addEventListener('click', (e) => {
+          const t = e.target as Element;
+          if (!menu.contains(t) || t.closest('.menu a')) menu.open = false;
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key !== 'Escape' || !menu.open) return;
+          menu.open = false;
+          menu.querySelector('summary')?.focus();
+        });
+      }
+
+      // Aparición al hacer scroll. Sin JavaScript todo el contenido se ve igual.
+      const items = document.querySelectorAll('[data-reveal]');
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!calm && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((e) => {
+              if (!e.isIntersecting) return;
+              e.target.classList.remove('pending');
+              io.unobserve(e.target);
+            }),
+          { rootMargin: '0px 0px -10% 0px' },
+        );
+        items.forEach((el) => {
+          if (el.getBoundingClientRect().top < innerHeight) return;
+          el.classList.add('pending');
+          io.observe(el);
+        });
+      }
+    </script>
+  </body>
+</html>

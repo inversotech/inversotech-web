@@ -1,0 +1,34 @@
+---
+import { site } from '../data/site';
+---
+
+<header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label={site.name}>
+        <img src="/brand/logo.svg" alt="" width="152" height="36" />
+      </a>
+      <nav aria-label="Principal">
+        <a href="/#servicios">Servicios</a>
+        <a href="/#facturacion">Facturación</a>
+        <a href="/planes/">Planes</a>
+        <a href="/#clientes">Clientes</a>
+        <a href="/#proceso">Proceso</a>
+        <a href="/#nosotros">Nosotros</a>
+      </nav>
+      <div class="end">
+        <a class="btn small" href="/#contacto">Contacto</a>
+        <details class="menu">
+          <summary aria-label="Menú"><span></span></summary>
+          <nav aria-label="Menú móvil">
+            <a href="/#servicios">Servicios</a>
+            <a href="/#facturacion">Facturación</a>
+            <a href="/planes/">Planes</a>
+        <a href="/#clientes">Clientes</a>
+            <a href="/#proceso">Proceso</a>
+            <a href="/#nosotros">Nosotros</a>
+            <a href="/#contacto">Contacto</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>

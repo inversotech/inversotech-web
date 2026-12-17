@@ -1,0 +1,68 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { plans, planBenefits, planIncludes, planRules, plansApproved, invoicing } from '../data/site';
+const ask = (name: string) =>
+  invoicing.whatsapp.split('?')[0] + '?text=' + encodeURIComponent(`Hola InversoTech, me interesa el plan ${name} de facturación electrónica.`);
+---
+
+<Layout
+  title="Planes de facturación electrónica | InversoTech"
+  description="Planes y precios de facturación electrónica para negocios en Perú: comprobantes, usuarios y reglas claras."
+  noindex={!plansApproved}
+>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <Header />
+
+  <main id="contenido">
+    {!plansApproved && <p class="draft">Borrador: precios y reglas pendientes de aprobación. No publicar.</p>}
+
+    <section class="page-head">
+      <div class="wrap">
+        <p class="eyebrow">Facturación electrónica</p>
+        <h1>Planes claros, sin letra chica</h1>
+        <p class="big">Elige según los comprobantes que emites al mes. Precios en soles, con IGV incluido.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <ul class="plans">
+          {plans.map((p) => (
+            <li class:list={{ featured: p.featured }}>
+              <h2 class="title">{p.name}</h2>
+              <p>{p.fit}</p>
+              <p class="price">S/ {p.price} <small>al mes</small></p>
+              <p>o S/ {p.yearly.toLocaleString('en-US')} al año</p>
+              <ul>{p.limits.map((l) => <li>{l}</li>)}</ul>
+              <a class="btn" href={ask(p.name)} target="_blank" rel="noopener">Elegir {p.name}</a>
+            </li>
+          ))}
+        </ul>
+        <p class="note">¿Más volumen, varias empresas o integración propia? <a href={ask('a medida')} target="_blank" rel="noopener"><strong>Pide una cotización</strong></a>.</p>
+        <ul class="includes">{planIncludes.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>En todos los planes, te acompañamos</h2>
+        <ul class="rules">
+          {planBenefits.map((b) => <li><h3>{b.title}</h3><p>{b.text}</p></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap rules-block">
+        <h2>Reglas del servicio</h2>
+        <ul class="rules">
+          {planRules.map((r) => <li><h3>{r.title}</h3><p>{r.text}</p></li>)}
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

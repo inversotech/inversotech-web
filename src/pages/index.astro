@@ -1,0 +1,192 @@
+---
+import { siPhp, siLaravel, siMariadb, siTailwindcss, siWordpress, siWoo, siPostgresql, siAngular, siFlutter } from 'simple-icons';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, services, steps, principles, clients, invoicing, faqs } from '../data/site';
+// Solo tecnologías que se usan en proyectos reales
+const tech = [siPhp, siLaravel, siAngular, siFlutter, siPostgresql, siMariadb, siTailwindcss, siWordpress, { ...siWoo, title: 'WooCommerce' }];
+// Iconos de línea, en el mismo orden que los servicios
+const icons = [
+  'M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12',
+  'M3 4h2l2.4 11h10.2L20 7H6M9 20h.01M17 20h.01',
+  'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',
+];
+---
+
+<Layout>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <Header />
+
+  <main id="contenido">
+    <section class="hero dark">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow rise">Desarrollo de software · Perú</p>
+          <h1 class="rise">Tecnolog<em>IA</em> que entiende tu negocio y acelera tus resultados</h1>
+          <p class="lead rise">
+            Desarrollamos software a medida, damos soporte a tiendas en línea y ofrecemos facturación electrónica.
+          </p>
+          <div class="actions rise">
+            <a class="btn" href={site.whatsapp} target="_blank" rel="noopener">Conversemos sobre tu proyecto</a>
+            <a class="btn ghost" href="#servicios">Ver servicios</a>
+          </div>
+        </div>
+        <figure class="flow rise" aria-label="De tu operación a una solución en producción">
+          <figcaption>Cómo conectamos tu negocio</figcaption>
+          <ol>
+            <li><b>Tu operación</b><span>Ventas · Cobranzas · Inventario · Atención</span></li>
+            <li class="core"><img src="/brand/mark-simple.svg" alt="" width="28" height="28" /><b>InversoTech</b><span>Análisis, diseño y desarrollo</span></li>
+            <li><b>Tu solución</b><span>Software a medida · E-commerce · Facturación</span></li>
+          </ol>
+        </figure>
+      </div>
+    </section>
+
+    <section id="servicios" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Servicios</p>
+        <h2>Lo que hacemos</h2>
+        <ul class="cards">
+          {services.map((s, i) => (
+            <li data-reveal style={`--i:${i}`}>
+              <span class="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={icons[i]} /></svg></span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <ul class="tags">{s.tags.map((t) => <li>{t}</li>)}</ul>
+              {s.href && <a class="more" href={s.href}>Ver detalles ↓</a>}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div id="facturacion" class="wrap invoice-grid">
+        <div>
+          <p class="eyebrow">Facturación electrónica</p>
+          <h3 class="title">Emite tus comprobantes sin complicaciones</h3>
+          <p class="big">Una aplicación para vender, emitir y tener tus comprobantes ordenados en un solo lugar.</p>
+          <p class="sunat">Envío de comprobantes a <strong>SUNAT</strong> u <strong>OSE</strong></p>
+          <ul class="features">
+            {invoicing.features.map((f, i) => (
+              <li data-reveal style={`--i:${i % 2}`}><h4>{f.title}</h4><p>{f.text}</p></li>
+            ))}
+          </ul>
+          <div class="actions">
+            <a class="btn" href={invoicing.whatsapp} target="_blank" rel="noopener">Pide una demostración</a>
+            <a class="btn ghost" href="/planes/">Ver planes y precios</a>
+          </div>
+        </div>
+        <figure class="doc-stage" data-reveal>
+          <div class="doc" aria-hidden="true">
+            <div class="doc-head"><b>Boleta de venta electrónica</b><span>B001-00000001</span></div>
+            <p>Cliente de ejemplo</p>
+            <table>
+              <tbody>
+                <tr><td>Producto A × 2</td><td>S/ 80.00</td></tr>
+                <tr><td>Servicio B × 1</td><td>S/ 38.00</td></tr>
+              </tbody>
+              <tfoot><tr><td>Total</td><td>S/ 118.00</td></tr></tfoot>
+            </table>
+            <span class="status">Aceptado</span>
+          </div>
+          <figcaption>Ejemplo ilustrativo</figcaption>
+        </figure>
+      </div>
+      <div class="wrap faq">
+        <h3 class="title">Preguntas frecuentes</h3>
+        <div>
+          {faqs.map((f) => (
+            <details name="faq">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="clientes" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Clientes</p>
+        <h2>Trabajo que ya está en marcha</h2>
+        <ul class="cases">
+          {clients.map((c, i) => (
+            <li data-reveal style={`--i:${i}`}>
+              <header>
+                {c.logo ? <img src={c.logo} alt={c.name} height="40" /> : <strong>{c.name}</strong>}
+                <span>{c.kind}</span>
+              </header>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+              <ul class="tags">{c.tags.map((t) => <li>{t}</li>)}</ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="tech" aria-labelledby="tech-title">
+      <div class="wrap">
+        <p id="tech-title">Tecnologías con las que trabajamos</p>
+        <ul>
+          {tech.map((t) => (
+            <li>
+              <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="currentColor"><path d={t.path} /></svg>
+              <span>{t.title}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="proceso" class="section dark">
+      <div class="wrap">
+        <p class="eyebrow">Proceso</p>
+        <h2>Del problema a la solución</h2>
+        <ol class="steps">
+          {steps.map((s, i) => (
+            <li data-reveal style={`--i:${i}`}>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="nosotros" class="section">
+      <div class="wrap split">
+        <div data-reveal>
+          <p class="eyebrow">Quiénes somos</p>
+          <h2>Un equipo peruano de software</h2>
+          <p class="big">
+            En Inverso Technologies desarrollamos software y brindamos servicios de tecnología. Trabajamos cerca del
+            cliente para que la solución se use de verdad y aporte desde el primer día.
+          </p>
+        </div>
+        <ul class="principles">
+          {principles.map((p, i) => (
+            <li data-reveal style={`--i:${i}`}>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="contacto" class="section cta">
+      <div class="wrap" data-reveal>
+        <h2>¿Tienes un proyecto en mente?</h2>
+        <p>Cuéntanos qué necesitas y conversamos sobre cómo resolverlo.</p>
+        <div class="actions">
+          <a class="btn" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn ghost" href={site.phoneHref}>Llamar al {site.phoneDisplay}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+</Layout>

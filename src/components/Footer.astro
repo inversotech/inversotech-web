@@ -1,0 +1,48 @@
+---
+import { site, services, instagram } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="dark">
+    <div class="wrap foot">
+      <div>
+        <img src="/brand/logo-on-dark.svg" alt={site.name} width="180" height="43" />
+        <p>Software a medida, soporte e-commerce y facturación electrónica para empresas en Perú.</p>
+        <a class="social" href={instagram.url} target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" /></svg>
+          {instagram.handle}
+        </a>
+      </div>
+      <nav aria-label="Servicios">
+        <h2>Servicios</h2>
+        {services.map((s) => <a href={'/' + (s.href ?? '#servicios')}>{s.title}</a>)}
+      </nav>
+      <nav aria-label="Empresa">
+        <h2>Empresa</h2>
+        <a href="/#nosotros">Quiénes somos</a>
+        <a href="/#clientes">Clientes</a>
+        <a href="/#proceso">Cómo trabajamos</a>
+        <a href="/#contacto">Contacto</a>
+      </nav>
+      <div class="col">
+        <h2>Contacto</h2>
+        <a href={site.whatsapp} target="_blank" rel="noopener">WhatsApp {site.phoneDisplay}</a>
+        <a href={site.phoneHref}>Llamar {site.phoneDisplay}</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={instagram.url} target="_blank" rel="noopener">Instagram</a>
+        <span>{site.city}, Perú</span>
+        <span>{site.hours}</span>
+      </div>
+    </div>
+    <div class="wrap legal">
+      <span>© {year} {site.legalName} · RUC {site.ruc}. Todos los derechos reservados.</span>
+      <a href="#contenido">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+<a class="wa" href={site.whatsapp} target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" />
+      <path d="M8.5 8.5c0 4 3 7 7 7l1-1.7-2.3-1.1-1 1c-1.3-.5-2.4-1.6-2.9-2.9l1-1-1.1-2.3z" fill="currentColor" stroke="none" />
+    </svg>
+  </a>
