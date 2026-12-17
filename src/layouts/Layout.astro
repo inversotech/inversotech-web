@@ -65,9 +65,43 @@ const jsonLd = {
         });
       }
 
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Móvil: el botón de WhatsApp se aparta en el inicio, al bajar y cerca del contacto.
+      const wa = document.querySelector<HTMLElement>('.wa');
+      if (wa && 'IntersectionObserver' in window) {
+        const blockers = new Set<Element>();
+        let last = scrollY;
+        let down = false;
+        const update = () => wa.classList.toggle('away', scrollY < 480 || down || blockers.size > 0);
+        const near = new IntersectionObserver((entries) => {
+          entries.forEach((e) => (e.isIntersecting ? blockers.add(e.target) : blockers.delete(e.target)));
+          update();
+        });
+        document.querySelectorAll('.cta, footer').forEach((el) => near.observe(el));
+        addEventListener('scroll', () => {
+          if (Math.abs(scrollY - last) < 8) return;
+          down = scrollY > last;
+          last = scrollY;
+          update();
+        }, { passive: true });
+        update();
+      }
+
+      // Boleta de ejemplo: pasa de "Enviando" a "Aceptado" cuando se ve.
+      const doc = document.querySelector<HTMLElement>('.doc');
+      if (doc && !calm && 'IntersectionObserver' in window && doc.getBoundingClientRect().top > innerHeight) {
+        doc.dataset.state = 'sending';
+        const seen = new IntersectionObserver(([e]) => {
+          if (!e.isIntersecting) return;
+          seen.disconnect();
+          setTimeout(() => delete doc.dataset.state, 1600);
+        }, { threshold: 0.7 });
+        seen.observe(doc);
+      }
+
       // Aparición al hacer scroll. Sin JavaScript todo el contenido se ve igual.
       const items = document.querySelectorAll('[data-reveal]');
-      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!calm && 'IntersectionObserver' in window) {
         const io = new IntersectionObserver(
           (entries) =>

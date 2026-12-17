@@ -28,13 +28,20 @@ const ask = (name: string) =>
 
     <section>
       <div class="wrap">
+        <fieldset class="period">
+          <legend class="sr">Periodo de pago</legend>
+          <label><input type="radio" name="periodo" id="mensual" checked /><span>Mensual</span></label>
+          <label><input type="radio" name="periodo" id="anual" /><span>Anual · 2 meses gratis</span></label>
+        </fieldset>
         <ul class="plans">
           {plans.map((p) => (
             <li class:list={{ featured: p.featured }}>
               <h2 class="title">{p.name}</h2>
               <p>{p.fit}</p>
-              <p class="price">S/ {p.price} <small>al mes</small></p>
-              <p>o S/ {p.yearly.toLocaleString('en-US')} al año</p>
+              <p class="price m">S/ {p.price} <small>al mes</small></p>
+              <p class="m">o S/ {p.yearly.toLocaleString('en-US')} al año</p>
+              <p class="price y">S/ {p.yearly.toLocaleString('en-US')} <small>al año</small></p>
+              <p class="y">Ahorras S/ {p.price * 12 - p.yearly} frente al pago mensual</p>
               <ul>{p.limits.map((l) => <li>{l}</li>)}</ul>
               <a class="btn" href={ask(p.name)} target="_blank" rel="noopener">Elegir {p.name}</a>
             </li>
