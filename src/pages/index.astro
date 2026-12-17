@@ -3,7 +3,7 @@ import { siPhp, siLaravel, siMariadb, siTailwindcss, siWordpress, siWoo, siPostg
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site, services, steps, principles, clients, invoicing, faqs } from '../data/site';
+import { site, services, steps, principles, clients, invoicing } from '../data/site';
 // Solo tecnologías que se usan en proyectos reales
 const tech = [siPhp, siLaravel, siAngular, siFlutter, siPostgresql, siMariadb, siTailwindcss, siWordpress, { ...siWoo, title: 'WooCommerce' }];
 // Iconos de línea, en el mismo orden que los servicios
@@ -55,7 +55,7 @@ const icons = [
               <h3>{s.title}</h3>
               <p>{s.text}</p>
               <ul class="tags">{s.tags.map((t) => <li>{t}</li>)}</ul>
-              {s.href && <a class="more" href={s.href}>Ver detalles ↓</a>}
+              {s.href && <a class="more" href={s.href}>Ver detalles →</a>}
             </li>
           ))}
         </ul>
@@ -74,6 +74,7 @@ const icons = [
           <div class="actions">
             <a class="btn" href={invoicing.whatsapp} target="_blank" rel="noopener">Pide una demostración</a>
             <a class="btn ghost" href="/planes/">Ver planes y precios</a>
+            <a class="more" href="/facturacion-electronica/">Preguntas frecuentes →</a>
           </div>
         </div>
         <figure class="doc-stage" data-reveal>
@@ -91,17 +92,6 @@ const icons = [
           </div>
           <figcaption>Ejemplo ilustrativo</figcaption>
         </figure>
-      </div>
-      <div class="wrap faq">
-        <h3 class="title">Preguntas frecuentes</h3>
-        <div>
-          {faqs.map((f) => (
-            <details name="faq">
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
-        </div>
       </div>
     </section>
 

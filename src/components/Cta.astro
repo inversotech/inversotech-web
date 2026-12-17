@@ -1,0 +1,16 @@
+---
+import { site } from '../data/site';
+interface Props { title: string; href: string }
+const { title, href } = Astro.props;
+---
+
+<section id="contacto" class="section cta">
+  <div class="wrap">
+    <h2>{title}</h2>
+    <p>Escríbenos y conversamos sobre tu caso.</p>
+    <div class="actions">
+      <a class="btn" href={href} target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn ghost" href={site.phoneHref}>Llamar al {site.phoneDisplay}</a>
+    </div>
+  </div>
+</section>

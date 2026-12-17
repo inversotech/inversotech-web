@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
       </div>
       <nav aria-label="Servicios">
         <h2>Servicios</h2>
-        {services.map((s) => <a href={'/' + (s.href ?? '#servicios')}>{s.title}</a>)}
+        {services.map((s) => <a href={s.href ?? '/#servicios'}>{s.title}</a>)}
       </nav>
       <nav aria-label="Empresa">
         <h2>Empresa</h2>

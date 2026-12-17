@@ -1,6 +1,6 @@
 ---
 import { site } from '../data/site';
-const current = Astro.url.pathname.startsWith('/planes') ? 'page' : undefined;
+const at = (path: string) => (Astro.url.pathname.startsWith(path) ? 'page' : undefined);
 ---
 
 <header class="top">
@@ -10,8 +10,8 @@ const current = Astro.url.pathname.startsWith('/planes') ? 'page' : undefined;
       </a>
       <nav aria-label="Principal">
         <a href="/#servicios">Servicios</a>
-        <a href="/#facturacion">Facturación</a>
-        <a href="/planes/" aria-current={current}>Planes</a>
+        <a href="/facturacion-electronica/" aria-current={at('/facturacion')}>Facturación</a>
+        <a href="/planes/" aria-current={at('/planes')}>Planes</a>
         <a href="/#clientes">Clientes</a>
         <a href="/#proceso">Proceso</a>
         <a href="/#nosotros">Nosotros</a>
@@ -22,8 +22,8 @@ const current = Astro.url.pathname.startsWith('/planes') ? 'page' : undefined;
           <summary aria-label="Menú"><span></span></summary>
           <nav aria-label="Menú móvil">
             <a href="/#servicios">Servicios</a>
-            <a href="/#facturacion">Facturación</a>
-            <a href="/planes/" aria-current={current}>Planes</a>
+            <a href="/facturacion-electronica/" aria-current={at('/facturacion')}>Facturación</a>
+            <a href="/planes/" aria-current={at('/planes')}>Planes</a>
             <a href="/#clientes">Clientes</a>
             <a href="/#proceso">Proceso</a>
             <a href="/#nosotros">Nosotros</a>

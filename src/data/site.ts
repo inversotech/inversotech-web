@@ -22,17 +22,19 @@ export const services: { title: string; text: string; tags: string[]; href?: str
     title: 'Software a medida',
     text: 'ERP, sistemas de gestión y aplicaciones web o móviles que siguen la forma real en que trabaja tu empresa.',
     tags: ['ERP', 'Web', 'Móvil'],
+    href: '/software-a-medida/',
   },
   {
     title: 'Soporte e-commerce',
     text: 'Mantenemos y mejoramos tu tienda en línea para que siga vendiendo sin contratiempos.',
     tags: ['WooCommerce', 'Mantenimiento', 'Mejoras'],
+    href: '/soporte-woocommerce/',
   },
   {
     title: 'Facturación electrónica',
     text: 'Una aplicación y servicio para emitir tus comprobantes electrónicos y tenerlos ordenados.',
     tags: ['Facturas', 'Boletas', 'SUNAT'],
-    href: '#facturacion',
+    href: '/facturacion-electronica/',
   },
 ];
 
@@ -166,3 +168,66 @@ export const planRules = [
   { title: 'Integraciones', text: 'Conectar la aplicación con tu sistema, ERP o tienda en línea se cotiza aparte.' },
   { title: 'Tus datos', text: 'Son tuyos. Si cancelas, te entregamos tus XML y PDF.' },
 ];
+
+// Páginas de servicio (una por búsqueda que queremos ganar en Google)
+export const servicePages = {
+  facturacion: {
+    title: 'Facturación electrónica para pymes en Perú | InversoTech',
+    description:
+      'Aplicación de facturación electrónica para negocios en Perú: facturas, boletas y notas con XML firmado y envío a SUNAT u OSE. Planes desde S/ 39 al mes.',
+    service: 'Facturación electrónica',
+    eyebrow: 'Facturación electrónica · Perú',
+    h1: 'Facturación electrónica para tu negocio, con acompañamiento',
+    lead: 'Te damos la aplicación, creamos tu usuario y te ayudamos hasta que emitas tu primer comprobante.',
+  },
+  woocommerce: {
+    title: 'Soporte y mantenimiento WooCommerce en Perú | InversoTech',
+    description:
+      'Soporte para tiendas WooCommerce en Perú: mantenimiento, corrección de errores y mejoras para que tu tienda en línea siga vendiendo.',
+    service: 'Soporte WooCommerce',
+    eyebrow: 'Soporte e-commerce · Perú',
+    h1: 'Soporte WooCommerce para que tu tienda siga vendiendo',
+    lead: 'Cuidamos la tienda que ya tienes: la mantenemos al día, corregimos fallas y la mejoramos por etapas.',
+    heading: 'En qué te ayudamos',
+    items: [
+      { title: 'Mantenimiento', text: 'Actualizaciones de WordPress, WooCommerce y complementos, con respaldo previo.' },
+      { title: 'Corrección de errores', text: 'Revisamos fallas en el catálogo, el carrito o el pago y las resolvemos.' },
+      { title: 'Velocidad', text: 'Buscamos qué está volviendo lenta la tienda y lo corregimos.' },
+      { title: 'Mejoras', text: 'Nuevas funciones, campañas y ajustes en la experiencia de compra.' },
+    ],
+    faqs: [
+      { q: '¿Tienen que rehacer mi tienda?', a: 'No necesariamente. Primero revisamos la tienda actual y te decimos qué conviene mantener y qué cambiar.' },
+      { q: '¿Pueden conectar mi tienda con la facturación?', a: 'Sí, se puede integrar con nuestra facturación electrónica. La integración se cotiza aparte.' },
+      { q: '¿Cuánto cuesta el soporte?', a: 'Depende del estado de la tienda y de lo que necesites. Escríbenos y preparamos una cotización.' },
+    ],
+    client: 'Inche Perú',
+    ask: 'Hola InversoTech, necesito soporte para mi tienda WooCommerce.',
+    cta: 'Cuéntanos sobre tu tienda',
+  },
+  software: {
+    title: 'Desarrollo de software a medida en Lima, Perú | InversoTech',
+    description:
+      'Desarrollo de software a medida en Lima: ERP, sistemas de ventas, compras y cobranzas, y aplicaciones web y móviles para empresas en Perú.',
+    service: 'Desarrollo de software a medida',
+    eyebrow: 'Software a medida · Lima, Perú',
+    h1: 'Software a medida que sigue la forma en que trabaja tu empresa',
+    lead: 'Cuando una herramienta genérica te obliga a trabajar a su manera, construimos la tuya.',
+    heading: 'Qué podemos construir',
+    items: [
+      { title: 'ERP y gestión', text: 'Ventas, compras, pagos, cobros e inventario en un solo sistema.' },
+      { title: 'Aplicaciones web', text: 'Paneles, portales y sistemas internos que se usan desde el navegador.' },
+      { title: 'Aplicaciones móviles', text: 'Apps para tu equipo o tus clientes, hechas con Flutter.' },
+      { title: 'Integraciones', text: 'Conexión entre tus sistemas, tu tienda en línea y la facturación electrónica.' },
+    ],
+    faqs: [
+      { q: '¿Cuánto cuesta un sistema a medida?', a: 'Depende del alcance. Primero entendemos el problema y te presentamos qué se hará y cuánto cuesta antes de empezar.' },
+      { q: '¿Con qué tecnologías trabajan?', a: 'PHP y Laravel, Angular, Flutter, PostgreSQL y MariaDB, entre otras.' },
+      { q: '¿Qué pasa después de entregarlo?', a: 'Publicamos, capacitamos y seguimos contigo para mantenerlo y mejorarlo.' },
+    ],
+    client: 'Aces Perú',
+    ask: 'Hola InversoTech, quiero conversar sobre un sistema a medida.',
+    cta: 'Cuéntanos qué necesitas',
+  },
+};
+
+export const waLink = (text: string) => `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;

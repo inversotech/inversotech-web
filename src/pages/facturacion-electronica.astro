@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { servicePages, invoicing, faqs, planBenefits } from '../data/site';
+const page = servicePages.facturacion;
+---
+
+<Layout title={page.title} description={page.description} service={page.service}>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <Header />
+  <main id="contenido">
+    <section class="hero dark page-hero">
+      <div class="wrap">
+        <p class="eyebrow">{page.eyebrow}</p>
+        <h1>{page.h1}</h1>
+        <p class="lead">{page.lead}</p>
+        <div class="actions">
+          <a class="btn" href={invoicing.whatsapp} target="_blank" rel="noopener">Pide una demostración</a>
+          <a class="btn ghost" href="/planes/">Ver planes y precios</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap invoice-grid">
+        <div>
+          <h2 class="title">Qué hace la aplicación</h2>
+          <ul class="features">
+            {invoicing.features.map((f) => <li><h3>{f.title}</h3><p>{f.text}</p></li>)}
+          </ul>
+        </div>
+        <figure class="doc-stage">
+          <div class="doc" aria-hidden="true">
+            <div class="doc-head"><b>Boleta de venta electrónica</b><span>B001-00000001</span></div>
+            <p>Cliente de ejemplo</p>
+            <table>
+              <tbody>
+                <tr><td>Producto A × 2</td><td>S/ 80.00</td></tr>
+                <tr><td>Servicio B × 1</td><td>S/ 38.00</td></tr>
+              </tbody>
+              <tfoot><tr><td>Total</td><td>S/ 118.00</td></tr></tfoot>
+            </table>
+            <span class="status"><span class="ok">Aceptado</span><span class="sending">Enviando a SUNAT…</span></span>
+          </div>
+          <figcaption>Ejemplo ilustrativo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Cómo te acompañamos</h2>
+        <ul class="boxes">
+          {planBenefits.map((b) => <li><h3>{b.title}</h3><p>{b.text}</p></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <Faq items={faqs} />
+    <Cta title="Empieza a facturar con acompañamiento" href={invoicing.whatsapp} />
+  </main>
+  <Footer />
+</Layout>
