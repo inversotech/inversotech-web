@@ -78,7 +78,7 @@ export const invoicing = {
   features: [
     { title: 'Comprobantes electrónicos', text: 'Facturas, boletas y notas de crédito y débito.' },
     { title: 'XML firmado', text: 'Generamos el XML de cada comprobante y lo firmamos digitalmente.' },
-    { title: 'Envío a SUNAT u OSE', text: 'Según lo que corresponda a tu empresa, con el estado de cada envío.' },
+    { title: 'Envío a SUNAT', text: 'Enviamos cada comprobante a SUNAT y ves el estado de cada envío.' },
     { title: 'Integración', text: 'Se conecta con tu sistema de ventas o funciona como aplicación propia.' },
   ],
 };
@@ -93,8 +93,8 @@ export const faqs = [
     a: 'No. Para enviar los comprobantes se usa un usuario secundario SOL con permisos solo para facturación, que puedes dar de baja cuando quieras.',
   },
   {
-    q: '¿Envían los comprobantes a SUNAT o a una OSE?',
-    a: 'Según lo que corresponda a tu empresa. Si estás obligado a usar un Operador de Servicios Electrónicos (OSE), enviamos a la OSE; si no, a SUNAT.',
+    q: '¿A dónde se envían los comprobantes?',
+    a: 'A SUNAT. En la aplicación ves el estado de cada envío y te avisamos si un comprobante es rechazado o no se envía.',
   },
   {
     q: '¿Necesito un certificado digital?',
@@ -148,7 +148,7 @@ export const plans = [
 
 export const planIncludes = [
   'Facturas, boletas y notas de crédito y débito',
-  'XML firmado, PDF y envío a SUNAT u OSE',
+  'XML firmado, PDF y envío a SUNAT',
   'Actualizaciones de la aplicación',
 ];
 
@@ -174,7 +174,7 @@ export const servicePages = {
   facturacion: {
     title: 'Facturación electrónica para pymes en Perú | InversoTech',
     description:
-      'Aplicación de facturación electrónica para negocios en Perú: facturas, boletas y notas con XML firmado y envío a SUNAT u OSE. Planes desde S/ 39 al mes.',
+      'Aplicación de facturación electrónica para negocios en Perú: facturas, boletas y notas con XML firmado y envío a SUNAT. Planes desde S/ 39 al mes.',
     service: 'Facturación electrónica',
     eyebrow: 'Facturación electrónica · Perú',
     h1: 'Facturación electrónica para tu negocio, con acompañamiento',
