@@ -52,6 +52,15 @@ const page = servicePages.facturacion;
 
     <section class="section">
       <div class="wrap">
+        <h2>Todo lo que te ahorra tiempo</h2>
+        <ul class="boxes">
+          {invoicing.benefits.map((b) => <li><h3>{b.title}</h3><p>{b.text}</p></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
         <h2>Cómo te acompañamos</h2>
         <ul class="boxes">
           {planBenefits.map((b) => <li><h3>{b.title}</h3><p>{b.text}</p></li>)}

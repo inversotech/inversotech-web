@@ -76,10 +76,27 @@ export const clients: { name: string; logo?: string; kind: string; title: string
 export const invoicing = {
   whatsapp: `https://wa.me/${phone}?text=${encodeURIComponent('Hola InversoTech, quiero información sobre facturación electrónica.')}`,
   features: [
+    { title: 'Clientes automáticos', text: 'Escribes el RUC o el DNI y se completan los datos del cliente.' },
     { title: 'Comprobantes electrónicos', text: 'Facturas, boletas y notas de crédito y débito.' },
     { title: 'XML firmado', text: 'Generamos el XML de cada comprobante y lo firmamos digitalmente.' },
     { title: 'Envío a SUNAT', text: 'Enviamos cada comprobante a SUNAT y ves el estado de cada envío.' },
     { title: 'Integración', text: 'Se conecta con tu sistema de ventas o funciona como aplicación propia.' },
+  ],
+  // Beneficios que ahorran tiempo (solo lo que la aplicación ya hace).
+  benefits: [
+    { title: 'Clientes en segundos', text: 'Escribes el RUC o el DNI y se completan solos el nombre o razón social y la dirección. ¿Cliente nuevo? Lo creas sin salir de la venta y queda elegido.' },
+    { title: 'Factura, boleta y nota de venta', text: 'Cambias de un documento a otro sin volver al menú, y conviertes una nota de venta en boleta o factura con un clic.' },
+    { title: 'Notas de crédito y débito', text: 'Corriges, anulas o ajustas con los motivos que pide SUNAT, y la aplicación calcula los saldos.' },
+    { title: 'Soles y dólares', text: 'Emites en ambas monedas con el tipo de cambio cargado automáticamente.' },
+    { title: 'Venta al crédito y detracción', text: 'Cuotas con vencimientos, cálculo de la detracción y el texto que exige SUNAT, ya incluidos.' },
+    { title: 'Cobranza ordenada', text: 'Ves qué te deben y quién está vencido, registras cobros y recibes el aviso diario de cuentas vencidas.' },
+    { title: 'Tu cliente lo recibe solo', text: 'PDF con QR y XML por correo, de forma automática cuando SUNAT acepta el comprobante (si lo activas), y un enlace para que lo consulte cuando quiera.' },
+    { title: 'Te avisamos si algo falla', text: 'Si SUNAT rechaza un comprobante o no se envía, te avisamos a tiempo para corregirlo.' },
+    { title: 'Cámbiate sin empezar de cero', text: 'Importa tus clientes y productos desde Excel y exporta tu registro de ventas cuando lo necesites.' },
+    { title: 'Tu equipo, con permisos', text: 'Varios usuarios y establecimientos, y cada persona ve y hace solo lo que le corresponde.' },
+    { title: 'Panel de ventas', text: 'Ventas del día y del periodo, pendientes y últimos comprobantes al abrir la aplicación.' },
+    { title: 'Guía paso a paso', text: 'Dentro de la aplicación: cómo sacar tu certificado, crear tu usuario SOL y emitir tu primer comprobante.' },
+    { title: 'Respaldo diario', text: 'Copias cifradas de tu información, guardadas fuera del servidor.' },
   ],
 };
 
