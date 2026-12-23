@@ -78,7 +78,7 @@ export const invoicing = {
   features: [
     { title: 'Comprobantes electrónicos', text: 'Facturas, boletas y notas de crédito y débito.' },
     { title: 'XML firmado', text: 'Generamos el XML de cada comprobante y lo firmamos digitalmente.' },
-    { title: 'Envío a SUNAT u OSE', text: 'Según lo que corresponda a tu empresa, con el estado de cada envío.' },
+    { title: 'Envío a SUNAT', text: 'Enviamos cada comprobante a SUNAT y ves el estado de cada envío.' },
     { title: 'Integración', text: 'Se conecta con tu sistema de ventas o funciona como aplicación propia.' },
   ],
 };
@@ -93,8 +93,8 @@ export const faqs = [
     a: 'No. Para enviar los comprobantes se usa un usuario secundario SOL con permisos solo para facturación, que puedes dar de baja cuando quieras.',
   },
   {
-    q: '¿Envían los comprobantes a SUNAT o a una OSE?',
-    a: 'Según lo que corresponda a tu empresa. Si estás obligado a usar un Operador de Servicios Electrónicos (OSE), enviamos a la OSE; si no, a SUNAT.',
+    q: '¿A dónde se envían los comprobantes?',
+    a: 'A SUNAT. En la aplicación ves el estado de cada envío y te avisamos si un comprobante es rechazado o no se envía.',
   },
   {
     q: '¿Necesito un certificado digital?',
@@ -124,23 +124,23 @@ export const plansApproved = true;
 export const plans = [
   {
     name: 'Emprende',
-    price: 39,
-    yearly: 429,
+    price: 59,
+    yearly: 590,
     fit: 'Para negocios que están empezando',
     limits: ['200 comprobantes al mes', '1 usuario', '1 establecimiento', 'Soporte por WhatsApp'],
   },
   {
     name: 'Negocio',
-    price: 79,
-    yearly: 869,
+    price: 109,
+    yearly: 1090,
     featured: true,
     fit: 'Para negocios con ventas diarias',
     limits: ['1,000 comprobantes al mes', '3 usuarios', '2 establecimientos', 'Soporte por WhatsApp'],
   },
   {
     name: 'Empresa',
-    price: 149,
-    yearly: 1639,
+    price: 199,
+    yearly: 1990,
     fit: 'Para mayor volumen y varios locales',
     limits: ['5,000 comprobantes al mes', '10 usuarios', '5 establecimientos', 'Soporte por WhatsApp'],
   },
@@ -148,7 +148,9 @@ export const plans = [
 
 export const planIncludes = [
   'Facturas, boletas y notas de crédito y débito',
-  'XML firmado, PDF y envío a SUNAT u OSE',
+  'XML firmado, PDF y envío a SUNAT',
+  'Notas de venta ilimitadas, sin costo adicional',
+  'Puesta en marcha incluida: certificado, usuario SOL y primera emisión',
   'Actualizaciones de la aplicación',
 ];
 
@@ -160,10 +162,11 @@ export const planBenefits = [
 ];
 
 export const planRules = [
-  { title: 'Qué cuenta como comprobante', text: 'Cada factura, boleta, nota de crédito o nota de débito emitida. Reenviar o descargar no cuenta.' },
+  { title: 'Qué cuenta como comprobante', text: 'Cada factura, boleta, nota de crédito o nota de débito emitida. Reenviar o descargar no cuenta, ni tampoco los comprobantes rechazados por SUNAT.' },
+  { title: 'Notas de venta', text: 'Son ilimitadas y no cuestan ni cuentan en tu plan. Son documentos internos (por ejemplo, para cotizar o vender sin comprobante): no se envían a SUNAT ni reemplazan a una boleta o factura.' },
   { title: 'Si llegas al límite', text: 'No bloqueamos tus ventas. Cada bloque adicional de 500 comprobantes cuesta S/ 20, y te proponemos cambiar de plan si se repite.' },
   { title: 'Saldo no usado', text: 'Los comprobantes incluidos no se acumulan para el mes siguiente.' },
-  { title: 'Pago y permanencia', text: 'Pago mensual o anual por adelantado. El plan anual cuesta 11 meses. Puedes cancelar al terminar el periodo pagado.' },
+  { title: 'Pago y permanencia', text: 'Pago mensual o anual por adelantado. El plan anual cuesta 10 meses: pagas 10 y usas 12. Puedes cancelar al terminar el periodo pagado.' },
   { title: 'Certificado digital', text: 'No está incluido. Es del cliente y te orientamos para obtenerlo.' },
   { title: 'Integraciones', text: 'Conectar la aplicación con tu sistema, ERP o tienda en línea se cotiza aparte.' },
   { title: 'Tus datos', text: 'Son tuyos. Si cancelas, te entregamos tus XML y PDF.' },
@@ -174,7 +177,7 @@ export const servicePages = {
   facturacion: {
     title: 'Facturación electrónica para pymes en Perú | InversoTech',
     description:
-      'Aplicación de facturación electrónica para negocios en Perú: facturas, boletas y notas con XML firmado y envío a SUNAT u OSE. Planes desde S/ 39 al mes.',
+      'Aplicación de facturación electrónica para negocios en Perú: facturas, boletas y notas con XML firmado y envío a SUNAT. Planes desde S/ 59 al mes.',
     service: 'Facturación electrónica',
     eyebrow: 'Facturación electrónica · Perú',
     h1: 'Facturación electrónica para tu negocio, con acompañamiento',
