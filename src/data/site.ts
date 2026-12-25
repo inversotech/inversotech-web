@@ -8,7 +8,7 @@ export const site = {
   ruc: '20615027058',
   city: 'Lurigancho, Lima',
   hours: 'Lunes a viernes, de 9:00 a. m. a 6:00 p. m.',
-  email: 'inversotech.pe@gmail.com',
+  email: 'contacto@inversotech.pe',
   title: 'InversoTech | Desarrollo de software a medida en Perú',
   description:
     'Software a medida, tiendas e-commerce y facturación electrónica para empresas en Perú. Conversemos sobre tu proyecto.',
