@@ -8,7 +8,7 @@ import { servicePages, invoicing, faqs, planBenefits } from '../data/site';
 const page = servicePages.facturacion;
 ---
 
-<Layout title={page.title} description={page.description} service={page.service}>
+<Layout title={page.title} description={page.description} service={page.service} faqs={faqs}>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <Header />
   <main id="contenido">

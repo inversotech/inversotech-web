@@ -12,7 +12,7 @@ const client = clients.find((c) => c.name === page.client);
 const wa = waLink(page.ask);
 ---
 
-<Layout title={page.title} description={page.description} service={page.service}>
+<Layout title={page.title} description={page.description} service={page.service} faqs={page.faqs}>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <Header />
   <main id="contenido">

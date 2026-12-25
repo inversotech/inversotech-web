@@ -3,16 +3,22 @@ import '@fontsource-variable/dm-sans';
 import '../styles/global.css';
 import { site } from '../data/site';
 
-interface Props { title?: string; description?: string; noindex?: boolean; service?: string }
-const { title = site.title, description = site.description, noindex = false, service } = Astro.props;
+interface Props { title?: string; description?: string; noindex?: boolean; service?: string; faqs?: { q: string; a: string }[] }
+const { title = site.title, description = site.description, noindex = false, service, faqs } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og.png', Astro.site);
+// Imagen para compartir: una por página (public/og/, se genera con scripts/generar-og.mjs).
+const slug = Astro.url.pathname.replace(/\//g, '');
+const ogSlugs = ['facturacion-electronica', 'planes', 'tiendas-woocommerce', 'software-a-medida'];
+const ogImage = new URL(`/og/${ogSlugs.includes(slug) ? slug : 'inicio'}.png`, Astro.site);
+const ogAlt = slug ? 'InversoTech: ' + title.split('|')[0].trim() : 'InversoTech: software a medida, tiendas e-commerce y facturación electrónica';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: site.name,
   url: Astro.site?.href,
+  '@id': new URL('/#empresa', Astro.site).href,
   image: ogImage.href,
+  logo: new URL('/icon-512.png', Astro.site).href,
   description: site.description,
   telephone: '+51993365158',
   legalName: site.legalName,
@@ -20,9 +26,16 @@ const jsonLd = {
   email: site.email,
   address: { '@type': 'PostalAddress', addressLocality: 'Lurigancho', addressRegion: 'Lima', addressCountry: 'PE' },
   areaServed: 'PE',
+  openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
   sameAs: ['https://www.instagram.com/inversotech.pe/'],
 };
-const schemas: object[] = [jsonLd];
+const schemas: object[] = [
+  jsonLd,
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: Astro.site?.href, inLanguage: 'es-PE', publisher: { '@id': jsonLd['@id'] } },
+];
+if (faqs?.length) {
+  schemas.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+}
 if (service) {
   schemas.push(
     { '@context': 'https://schema.org', '@type': 'Service', name: service, description, areaServed: 'PE', provider: { '@type': 'Organization', name: site.name, url: Astro.site?.href } },
@@ -40,7 +53,7 @@ if (service) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    {noindex && <meta name="robots" content="noindex" />}
+    {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#ffffff" />
@@ -54,8 +67,17 @@ if (service) {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(schemas)} />
   </head>
   <body>
