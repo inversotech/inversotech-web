@@ -3,7 +3,8 @@ import { siPhp, siLaravel, siMariadb, siTailwindcss, siWordpress, siWoo, siPostg
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site, services, steps, principles, clients, invoicing } from '../data/site';
+import AppShot from '../components/AppShot.astro';
+import { site, services, steps, principles, clients, invoicing, appShots } from '../data/site';
 // Solo tecnologías que se usan en proyectos reales
 const tech = [siPhp, siLaravel, siAngular, siFlutter, siPostgresql, siMariadb, siTailwindcss, siWordpress, { ...siWoo, title: 'WooCommerce' }];
 // Iconos de línea, en el mismo orden que los servicios
@@ -24,23 +25,16 @@ const icons = [
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow rise">Desarrollo de software · Perú</p>
-          <h1 class="rise">Tecnolog<em>IA</em> que entiende tu negocio y acelera tus resultados</h1>
+          <h1 class="rise">Software a medida y <em>facturación electrónica</em> para empresas en Perú</h1>
           <p class="lead rise">
-            Desarrollamos software a medida, creamos y damos soporte a tiendas en línea y ofrecemos facturación electrónica.
+            Desarrollamos sistemas a la medida de tu empresa, damos soporte a tiendas en línea y tenemos nuestra propia aplicación de facturación electrónica.
           </p>
           <div class="actions rise">
             <a class="btn" href={site.whatsapp} target="_blank" rel="noopener">Conversemos sobre tu proyecto</a>
             <a class="btn ghost" href="#servicios">Ver servicios</a>
           </div>
         </div>
-        <figure class="flow rise" aria-label="De tu operación a una solución en producción">
-          <figcaption>Cómo conectamos tu negocio</figcaption>
-          <ol>
-            <li><b>Tu operación</b><span>Ventas · Cobranzas · Inventario · Atención</span></li>
-            <li class="core"><img src="/brand/mark-simple.svg" alt="" width="28" height="28" /><b>InversoTech</b><span>Análisis, diseño y desarrollo</span></li>
-            <li><b>Tu solución</b><span>Software a medida · E-commerce · Facturación</span></li>
-          </ol>
-        </figure>
+        <div class="rise hero-shot"><AppShot {...appShots.comprobantes} priority caption="Nuestra aplicación de facturación · datos de demostración" /></div>
       </div>
     </section>
 
@@ -63,8 +57,8 @@ const icons = [
       <div id="facturacion" class="wrap invoice-grid">
         <div>
           <p class="eyebrow">Facturación electrónica</p>
-          <h3 class="title">Emite tus comprobantes sin complicaciones</h3>
-          <p class="big">Una aplicación para vender, emitir y tener tus comprobantes ordenados en un solo lugar.</p>
+          <h3 class="title">Emite, cobra y controla desde una sola aplicación</h3>
+          <p class="big">Facturas, boletas y notas con XML firmado y envío a SUNAT, y el seguimiento de lo que te deben.</p>
           <p class="sunat">Envío de comprobantes a <strong>SUNAT</strong></p>
           <ul class="features">
             {invoicing.features.map((f, i) => (
@@ -77,21 +71,7 @@ const icons = [
             <a class="more" href="/facturacion-electronica/">Preguntas frecuentes →</a>
           </div>
         </div>
-        <figure class="doc-stage" data-reveal>
-          <div class="doc" aria-hidden="true">
-            <div class="doc-head"><b>Boleta de venta electrónica</b><span>B001-00000001</span></div>
-            <p>Cliente de ejemplo</p>
-            <table>
-              <tbody>
-                <tr><td>Producto A × 2</td><td>S/ 80.00</td></tr>
-                <tr><td>Servicio B × 1</td><td>S/ 38.00</td></tr>
-              </tbody>
-              <tfoot><tr><td>Total</td><td>S/ 118.00</td></tr></tfoot>
-            </table>
-            <span class="status"><span class="ok">Aceptado</span><span class="sending">Enviando a SUNAT…</span></span>
-          </div>
-          <figcaption>Ejemplo ilustrativo</figcaption>
-        </figure>
+        <AppShot {...invoicing.groups[2].shot} />
       </div>
     </section>
 

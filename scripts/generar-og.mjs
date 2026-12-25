@@ -6,7 +6,7 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 
 const INK = '#101c45', ACCENT = '#f0521d', MUTED = '#5b6480';
 const pages = {
-  inicio: { lines: ['Tecnolog<IA>IA</IA> que entiende', 'tu negocio y acelera', 'tus resultados'], sub: 'Software a medida · Tiendas e-commerce · Facturación electrónica' },
+  inicio: { lines: ['Software a medida y', 'facturación electrónica', 'para empresas en Perú'], sub: 'Tiendas e-commerce · Soporte · Aplicación de facturación' },
   'facturacion-electronica': { lines: ['Facturación electrónica', 'para tu negocio, con', 'acompañamiento'], sub: 'Facturas, boletas y notas · Envío a SUNAT' },
   planes: { lines: ['Planes claros,', 'sin letra chica'], sub: 'Facturación electrónica para tu negocio' },
   'tiendas-woocommerce': { lines: ['Tiendas WooCommerce:', 'las creamos y las', 'mantenemos vendiendo'], sub: 'Creación, soporte y mantenimiento' },

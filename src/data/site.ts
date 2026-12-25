@@ -73,6 +73,10 @@ export const clients: { name: string; logo?: string; kind: string; title: string
   },
 ];
 
+export const appShots = {
+  comprobantes: { src: '/app/comprobantes.webp', width: 1600, height: 941, alt: 'Lista de comprobantes de la aplicación de facturación con su estado de cobro y de envío a SUNAT' },
+};
+
 export const invoicing = {
   whatsapp: `https://wa.me/${phone}?text=${encodeURIComponent('Hola InversoTech, quiero información sobre facturación electrónica.')}`,
   features: [
@@ -82,21 +86,47 @@ export const invoicing = {
     { title: 'Envío a SUNAT', text: 'Enviamos cada comprobante a SUNAT y ves el estado de cada envío.' },
     { title: 'Integración', text: 'Se conecta con tu sistema de ventas o funciona como aplicación propia.' },
   ],
-  // Beneficios que ahorran tiempo (solo lo que la aplicación ya hace).
-  benefits: [
-    { title: 'Clientes en segundos', text: 'Escribes el RUC o el DNI y se completan solos el nombre o razón social y la dirección. ¿Cliente nuevo? Lo creas sin salir de la venta y queda elegido.' },
-    { title: 'Factura, boleta y nota de venta', text: 'Cambias de un documento a otro sin volver al menú, y conviertes una nota de venta en boleta o factura con un clic.' },
-    { title: 'Notas de crédito y débito', text: 'Corriges, anulas o ajustas con los motivos que pide SUNAT, y la aplicación calcula los saldos.' },
-    { title: 'Soles y dólares', text: 'Emites en ambas monedas con el tipo de cambio cargado automáticamente.' },
-    { title: 'Venta al crédito y detracción', text: 'Cuotas con vencimientos, cálculo de la detracción y el texto que exige SUNAT, ya incluidos.' },
-    { title: 'Cobranza ordenada', text: 'Ves qué te deben y quién está vencido, registras cobros y recibes el aviso diario de cuentas vencidas.' },
-    { title: 'Tu cliente lo recibe solo', text: 'PDF con QR y XML por correo, de forma automática cuando SUNAT acepta el comprobante (si lo activas), y un enlace para que lo consulte cuando quiera.' },
-    { title: 'Te avisamos si algo falla', text: 'Si SUNAT rechaza un comprobante o no se envía, te avisamos a tiempo para corregirlo.' },
-    { title: 'Cámbiate sin empezar de cero', text: 'Importa tus clientes y productos desde Excel y exporta tu registro de ventas cuando lo necesites.' },
-    { title: 'Tu equipo, con permisos', text: 'Varios usuarios y establecimientos, y cada persona ve y hace solo lo que le corresponde.' },
-    { title: 'Panel de ventas', text: 'Ventas del día y del periodo, pendientes y últimos comprobantes al abrir la aplicación.' },
-    { title: 'Guía paso a paso', text: 'Dentro de la aplicación: cómo sacar tu certificado, crear tu usuario SOL y emitir tu primer comprobante.' },
-    { title: 'Respaldo diario', text: 'Copias cifradas de tu información, guardadas fuera del servidor.' },
+  // Lo que la aplicación hace hoy, agrupado por momento de uso. Cada grupo lleva una captura real (datos de demostración).
+  groups: [
+    {
+      id: 'emite',
+      title: 'Emite',
+      lead: 'Factura, boleta o nota de venta desde una sola pantalla, con los datos del cliente completados por ti en segundos.',
+      shot: { src: '/app/comprobante.webp', width: 1600, height: 1229, alt: 'Detalle de una factura aceptada por SUNAT, con sus productos, totales, cobro y envío al cliente' },
+      items: [
+        { title: 'Clientes en segundos', text: 'Escribes el RUC o el DNI y se completan solos el nombre o razón social y la dirección. ¿Cliente nuevo? Lo creas sin salir de la venta.' },
+        { title: 'XML firmado y envío a SUNAT', text: 'Generamos el XML de cada comprobante, lo firmamos y lo enviamos a SUNAT. Ves el estado de cada envío.' },
+        { title: 'Factura, boleta y nota de venta', text: 'Cambias de un documento a otro sin volver al menú, y conviertes una nota de venta en boleta o factura con un clic.' },
+        { title: 'Notas de crédito y débito', text: 'Corriges, anulas o ajustas con los motivos que pide SUNAT; la aplicación calcula los saldos.' },
+        { title: 'Soles y dólares', text: 'Emites en ambas monedas con el tipo de cambio cargado automáticamente.' },
+        { title: 'Tu cliente lo recibe solo', text: 'PDF con QR y XML por correo cuando SUNAT acepta el comprobante (si lo activas), y un enlace para que lo consulte.' },
+      ],
+    },
+    {
+      id: 'cobra',
+      title: 'Cobra',
+      lead: 'Sabes qué te deben, quién está vencido y cuándo vence lo próximo, sin llevar otra hoja de cálculo.',
+      shot: { src: '/app/cobranza.webp', width: 1600, height: 941, alt: 'Pantalla Por cobrar con el total pendiente, lo vencido y cada comprobante con su vencimiento' },
+      items: [
+        { title: 'Cobranza ordenada', text: 'Lista por comprobante o por cliente, con vencidos y por vencer. Recibes el aviso diario de cuentas vencidas.' },
+        { title: 'Cobros completos o parciales', text: 'Registras cada cobro con su medio de pago y el saldo se actualiza solo.' },
+        { title: 'Venta al crédito y detracción', text: 'Cuotas con vencimientos, cálculo de la detracción y el texto que exige SUNAT, ya incluidos.' },
+      ],
+    },
+    {
+      id: 'controla',
+      title: 'Controla',
+      lead: 'Al abrir la aplicación ves qué emitiste, qué aceptó SUNAT y qué necesita tu atención.',
+      shot: { src: '/app/inicio.webp', width: 1600, height: 979, alt: 'Inicio de la aplicación con comprobantes emitidos, aceptación de SUNAT, ventas y gráfico por día' },
+      items: [
+        { title: 'Te avisamos si algo falla', text: 'Si SUNAT rechaza un comprobante o no se envía, te avisamos a tiempo para corregirlo.' },
+        { title: 'Panel de ventas', text: 'Ventas del día y del periodo, comprobantes pendientes y tus mejores clientes.' },
+        { title: 'Tu equipo, con permisos', text: 'Varios usuarios y establecimientos; cada persona ve y hace solo lo que le corresponde.' },
+        { title: 'Cámbiate sin empezar de cero', text: 'Importa tus clientes y productos desde Excel y exporta tu registro de ventas cuando lo necesites.' },
+        { title: 'Guía paso a paso', text: 'Dentro de la aplicación: cómo sacar tu certificado, crear tu usuario SOL y emitir tu primer comprobante.' },
+        { title: 'Respaldo diario', text: 'Copias cifradas de tu información, guardadas fuera del servidor.' },
+      ],
+    },
   ],
 };
 

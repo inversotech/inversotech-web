@@ -120,18 +120,6 @@ if (service) {
         update();
       }
 
-      // Boleta de ejemplo: pasa de "Enviando" a "Aceptado" cuando se ve.
-      const doc = document.querySelector<HTMLElement>('.doc');
-      if (doc && !calm && 'IntersectionObserver' in window && doc.getBoundingClientRect().top > innerHeight) {
-        doc.dataset.state = 'sending';
-        const seen = new IntersectionObserver(([e]) => {
-          if (!e.isIntersecting) return;
-          seen.disconnect();
-          setTimeout(() => delete doc.dataset.state, 1600);
-        }, { threshold: 0.7 });
-        seen.observe(doc);
-      }
-
       // Aparición al hacer scroll. Sin JavaScript todo el contenido se ve igual.
       const items = document.querySelectorAll('[data-reveal]');
       if (!calm && 'IntersectionObserver' in window) {

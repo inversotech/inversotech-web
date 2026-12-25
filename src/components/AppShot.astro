@@ -1,0 +1,12 @@
+---
+interface Props { src: string; alt: string; width: number; height: number; caption?: string; priority?: boolean }
+const { src, alt, width, height, caption = 'Pantalla real de la aplicación, con datos de demostración', priority = false } = Astro.props;
+---
+
+<figure class="shot">
+  <div class="frame">
+    <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+    <img src={src} alt={alt} width={width} height={height} loading={priority ? 'eager' : 'lazy'} decoding="async" fetchpriority={priority ? 'high' : 'auto'} />
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
